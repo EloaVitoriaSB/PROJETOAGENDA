@@ -1,0 +1,92 @@
+<%- include('includes/head'); %>
+    <%- include('includes/nav'); %>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2"></div>
+
+                <div class="col-lg-8 my-5">
+                    <h1 class=" text-center">Crie sua conta ou Entre</h1>
+                    <p class="text-center lead"> Faça login ou cadastre-se logo abaixo (ദ്ദി˙ᗜ˙) </p>
+
+                    <%- include('includes/messages')%>
+
+
+                    <div class="row text-center my-5">
+
+                        <div class="col-lg my-4">
+
+                            <h4>Faça seu cadastro</h4>
+
+                            <p>Se você ainda não possui um cadastro, preencha os campos abaixo:</p>
+
+                            
+                            <form class="form-cadastro"  action="/login/register" method="post">
+
+                                <input type="hidden" name="_csrf" value="<%=csrfToken%>">
+
+                                <div class="form-group">
+                                    <label for="emailCadastro">Informe seu e-mail</label>
+                                    <input type="email" class="form-control" name="email" id="emailCadastro">
+                                </div>
+
+                                <div class="form-group my-4">
+                                    <label for="senhaCadastro">Informe sua senha</label>
+                                    <input type="password" class="form-control" name="senha" id="senhaCadastro">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary"
+                                    style="color: rgb(164, 169, 169); background-color: rgb(24, 24, 27); border-color: black;">Criar
+                                    minha conta </button>
+
+                            </form>
+
+                        </div>
+
+                        <div class="col-lg my-4 ">
+
+                            <h4>Faça seu login</h4>
+
+                            <p>Se você já possui um cadastro, preencha estes campos abaixo:</p>
+
+                            <form class="form-login" action="/login/login" method="post">
+
+                                <input type="hidden" name="_csrf" value="<%=csrfToken%>">
+
+                                <div class="form-group">
+                                    <label for="emailLogin">Informe seu e-mail</label>
+                                    <input type="email" class="form-control" name="email" id="emailLogin" >
+                                </div>
+
+                                <div class="form-group my-4">
+                                    <label for="senhaLogin">Informe sua senha</label>
+                                    <input type="password" class="form-control" name="senha" id="senhaLogin">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary"
+                                    style="color: rgb(164, 169, 169); background-color: rgb(24, 24, 27); border-color: black;">
+                                    Entrar na conta </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-2"></div>
+
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+        <%- include('includes/footer'); %>
